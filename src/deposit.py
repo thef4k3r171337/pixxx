@@ -16,7 +16,7 @@ def create_deposit(token, amount, description):
     data = {
         "amount": amount,
         "external_id": "id_unico_12345",  # ID único para controle idempotente
-        "clientCallbackUrl": "https://20ff7a328a97.ngrok-free.app/callback",  # A URL de callback para receber notificações
+        "clientCallbackUrl": "https://minha-api-pix.onrender.com/api/pix/callback",  # A URL de callback para receber notificações
         "payer": {
             "name": "João da Silva",  # Nome do pagador
             "email": "joao@example.com",  # Email do pagador
