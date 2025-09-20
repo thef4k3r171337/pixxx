@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API PIX - Documentação</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .post { background-color: #28a745; }
+        .get { background-color: #007bff; }
+        .code {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .response {
+            background: #f1f5f9;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .test-section {
+            background: #e8f5e8;
+            border: 1px solid #c3e6c3;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 API PIX - Documentação</h1>
+        
+        <h2>📋 Visão Geral</h2>
+        <p>Esta API permite criar depósitos PIX, consultar status de transações e receber notificações de pagamento via webhook.</p>
+        
+        <h2>🔗 Endpoints Disponíveis</h2>
+        
+        <div class="endpoint">
+            <h3><span class="method post">POST</span>/api/pix/deposit</h3>
+            <p><strong>Descrição:</strong> Cria um novo depósito PIX e retorna o QR Code e chave PIX.</p>
+            
+            <h4>Parâmetros de Entrada:</h4>
+            <div class="code">
+{
+  "amount": "10.50",
+  "description": "Depósito para conta"
+}
+            </div>
+            
+            <h4>Resposta de Sucesso (201):</h4>
+            <div class="response">
+                <div class="code">
+{
+  "success": true,
+  "data": {
+    "qr_code_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...",
+    "pix_code": "00020126580014br.gov.bcb.pix...",
+    "transaction_id": "txn_123456789",
+    "amount": "10.50",
+    "description": "Depósito para conta",
+    "status": "PENDENTE"
+  }
+}
+                </div>
+            </div>
+        </div>
+        
+        <div class="endpoint">
+            <h3><span class="method get">GET</span>/api/pix/status/{transaction_id}</h3>
+            <p><strong>Descrição:</strong> Consulta o status de uma transação PIX específica.</p>
+            
+            <h4>Resposta de Sucesso (200):</h4>
+            <div class="response">
+                <div class="code">
+{
+  "success": true,
+  "data": {
+    "transaction_id": "txn_123456789",
+    "status": "PAGO"
+  }
+}
+                </div>
+            </div>
+        </div>
+        
+        <div class="endpoint">
+            <h3><span class="method post">POST</span>/api/pix/callback</h3>
+            <p><strong>Descrição:</strong> Endpoint para receber notificações de status de pagamento (webhook).</p>
+            
+            <h4>Parâmetros de Entrada:</h4>
+            <div class="code">
+{
+  "transaction_id": "txn_123456789",
+  "status": "COMPLETED"
+}
+            </div>
+        </div>
+        
+        <div class="endpoint">
+            <h3><span class="method get">GET</span>/api/pix/transactions</h3>
+            <p><strong>Descrição:</strong> Lista todas as transações registradas.</p>
+            
+            <h4>Resposta de Sucesso (200):</h4>
+            <div class="response">
+                <div class="code">
+{
+  "success": true,
+  "data": [
+    {
+      "transaction_id": "txn_123456789",
+      "status": "PAGO"
+    }
+  ]
+}
+                </div>
+            </div>
+        </div>
+        
+        <h2>🧪 Teste da API</h2>
+        
+        <div class="test-section">
+            <h3>Criar Depósito PIX</h3>
+            <form id="depositForm">
+                <div class="form-group">
+                    <label for="amount">Valor:</label>
+                    <input type="number" id="amount" step="0.01" min="0.01" placeholder="10.50" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Descrição:</label>
+                    <input type="text" id="description" placeholder="Depósito para conta" required>
+                </div>
+                <button type="submit">Criar Depósito</button>
+            </form>
+            <div id="depositResult" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Consultar Status</h3>
+            <form id="statusForm">
+                <div class="form-group">
+                    <label for="transactionId">ID da Transação:</label>
+                    <input type="text" id="transactionId" placeholder="txn_123456789" required>
+                </div>
+                <button type="submit">Consultar Status</button>
+            </form>
+            <div id="statusResult" class="result" style="display: none;"></div>
+        </div>
+        
+        <h2>📊 Status Possíveis</h2>
+        <ul>
+            <li><strong>PENDENTE:</strong> Transação criada, aguardando pagamento</li>
+            <li><strong>PAGO:</strong> Pagamento confirmado</li>
+            <li><strong>CANCELLED:</strong> Transação cancelada</li>
+            <li><strong>FAILED:</strong> Falha no processamento</li>
+        </ul>
+        
+        <h2>⚠️ Códigos de Erro</h2>
+        <ul>
+            <li><strong>400:</strong> Dados inválidos ou ausentes</li>
+            <li><strong>404:</strong> Transação não encontrada</li>
+            <li><strong>500:</strong> Erro interno do servidor</li>
+        </ul>
+    </div>
+    
+    <script>
+        // Função para fazer requisições à API
+        async function makeRequest(url, method = 'GET', data = null) {
+            const options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            };
+            
+            if (data) {
+                options.body = JSON.stringify(data);
+            }
+            
+            try {
+                const response = await fetch(url, options);
+                const result = await response.json();
+                return { status: response.status, data: result };
+            } catch (error) {
+                return { status: 0, data: { error: error.message } };
+            }
+        }
+        
+        // Função para exibir resultado
+        function showResult(elementId, result, isSuccess) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = `result ${isSuccess ? 'success' : 'error'}`;
+            element.textContent = JSON.stringify(result, null, 2);
+        }
+        
+        // Form para criar depósito
+        document.getElementById('depositForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const amount = document.getElementById('amount').value;
+            const description = document.getElementById('description').value;
+            
+            const result = await makeRequest('/api/pix/deposit', 'POST', {
+                amount: amount,
+                description: description
+            });
+            
+            showResult('depositResult', result.data, result.status === 201);
+        });
+        
+        // Form para consultar status
+        document.getElementById('statusForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const transactionId = document.getElementById('transactionId').value;
+            
+            const result = await makeRequest(`/api/pix/status/${transactionId}`);
+            
+            showResult('statusResult', result.data, result.status === 200);
+        });
+    </script>
+</body>
+</html>
